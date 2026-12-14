@@ -11,19 +11,19 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StorageService {
+public class storageservice {
     // The name of the file on your laptop where expenses will be saved
     private static final String FILE_NAME = "expenses.json";
     // The Gson object that converts Java objects <-> JSON text
     private final Gson gson;
 
     // Constructor: sets up Gson with "PrettyPrinting" so the JSON file is neatly formatted for humans to read
-    public StorageService() {
+    public storageservice() {
         this.gson = new GsonBuilder().setPrettyPrinting().create();
     }
 
     // 1. Saves your list of expenses into expenses.json on your hard drive
-    public void saveExpenses(List<Expense> expenses) {
+    public void saveExpenses(List<expense> expenses) {
         // try-with-resources: opens FileWriter and automatically closes it when finished
         try (FileWriter writer = new FileWriter(FILE_NAME)) {
             // Converts the Java List<Expense> into JSON text and writes it into the file
@@ -36,7 +36,7 @@ public class StorageService {
     }
 
     // 2. Loads saved expenses from expenses.json when the program starts up
-    public List<Expense> loadExpenses() {
+    public List<expense> loadExpenses() {
         File file = new File(FILE_NAME);
         // Guard clause: if running the app for the very first time, the file won't exist yet—return an empty list
         if (!file.exists()) {
@@ -46,8 +46,8 @@ public class StorageService {
         // try-with-resources: opens FileReader and automatically closes it when finished
         try (FileReader reader = new FileReader(file)) {
             // Tells Gson specifically to rebuild a List<Expense> (instead of a single Expense)
-            Type listType = new TypeToken<ArrayList<Expense>>() {}.getType();
-            List<Expense> loaded = gson.fromJson(reader, listType);
+            Type listType = new TypeToken<ArrayList<expense>>() {}.getType();
+            List<expense> loaded = gson.fromJson(reader, listType);
 
             // Return the loaded list, or an empty list if the file happened to be blank
             return (loaded != null) ? loaded : new ArrayList<>();

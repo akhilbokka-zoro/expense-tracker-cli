@@ -2,17 +2,17 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExpenseManager {
-    private List<Expense> expenses;
+public class expenseManager {
+    private List<expense> expenses;
     private int nextId;
 
-    public ExpenseManager() {
+    public expenseManager() {
         this.expenses = new ArrayList<>();
         this.nextId = 1;
     }
 
     public void addExpense(String description, String category, double amount) {
-        Expense newExpense = new Expense(nextId, description, category, amount);
+        expense newExpense = new expense(nextId, description, category, amount);
         expenses.add(newExpense);
         nextId++;
         System.out.println("Added: " + newExpense);
@@ -28,8 +28,8 @@ public class ExpenseManager {
     }
 
     public void filterByCategory(String category) {
-        List<Expense> filtered = expenses.stream()
-                .filter(e -> e.getCategory().equalsIgnoreCase(category))
+        List<expense> filtered = expenses.stream()
+                .filter(e -> e.getcategory().equalsIgnoreCase(category))
                 .toList();
 
         if (filtered.isEmpty()) {
@@ -42,22 +42,22 @@ public class ExpenseManager {
 
     public double getTotalSpending() {
         return expenses.stream()
-                .mapToDouble(Expense::getAmount)
+                .mapToDouble(expense::getamount)
                 .sum();
     }
 
     public boolean deleteExpense(int id) {
-        return expenses.removeIf(e -> e.getId() == id);
+        return expenses.removeIf(e -> e.getid() == id);
     }
 
-    public List<Expense> getExpenses() {
+    public List<expense> getExpenses() {
         return expenses;
     }
 
-    public void setExpenses(List<Expense> loadedExpenses) {
+    public void setExpenses(List<expense> loadedExpenses) {
         this.expenses = loadedExpenses;
         this.nextId = expenses.stream()
-                .mapToInt(Expense::getId)
+                .mapToInt(expense::getid)
                 .max()
                 .orElse(0) + 1;
     }

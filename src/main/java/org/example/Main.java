@@ -4,8 +4,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ExpenseManager manager = new ExpenseManager();
-        StorageService storage = new StorageService();
+        expenseManager manager = new expenseManager();
+        storageservice storage = new storageservice();
 
         // Load any previously saved expenses from expenses.json when the app starts
         manager.setExpenses(storage.loadExpenses());
@@ -86,3 +86,4 @@ public class Main {
         }
         scanner.close();
     }
+}

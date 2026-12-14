@@ -1,28 +1,34 @@
 package org.example;
-public class expense{
+public class expense {
     private int id;
     private String discription;
     private String category;
     private double amount;
-    public expense(int id,String discription,String category,double amount){
-        this.id=id;
-        this.discription=discription;
-        this.category=category;
-        this.amount=amount;
+
+    public expense(int id, String discription, String category, double amount) {
+        this.id = id;
+        this.discription = discription;
+        this.category = category;
+        this.amount = amount;
     }
-    public int getid(){
+
+    public int getid() {
         return id;
     }
-    public String getdiscription(){
+
+    public String getdiscription() {
         return discription;
     }
-    public String getcategory(){
+
+    public String getcategory() {
         return category;
     }
-    public double getamount(){
+
+    public double getamount() {
         return amount;
     }
-    public String tostring(){
-        return String.format("[%d] | %-15s | %-10s | %.2f",id,discription,category,amount);
+    @Override
+    public String toString() {
+        return String.format("[%d] | %-15s | %-10s | %.2f", id, discription, category, amount);
     }
 }
